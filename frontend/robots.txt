@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://geniuscodingacademy.netlify.app/sitemap.xml
+Sitemap: https://geniuscodingacademy.netlify.app/blog-sitemap.xml

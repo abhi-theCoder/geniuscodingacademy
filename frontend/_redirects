@@ -1,0 +1,5 @@
+# GrowTell articles live on the backend (backend/routes/growtell.js).
+# Files that exist in this folder, such as the posts in blog/, are always used first.
+/blog-posts.json   https://backend-geniusca.online/blog-posts.json    200
+/blog-sitemap.xml  https://backend-geniusca.online/blog-sitemap.xml   200
+/blog/:slug        https://backend-geniusca.online/blog/:slug         200

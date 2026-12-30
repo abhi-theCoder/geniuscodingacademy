@@ -292,10 +292,10 @@
                 // Every post stays in the HTML, so Google can see all the links. This only shows 9 at a time.
                 (() => {
                     const perPage = 9;
-                    const cards = [...document.querySelectorAll('#posts .blog-card')];
+                    const list = document.getElementById('posts');
+                    let cards = [...list.children];
                     const pagination = document.getElementById('pagination');
-                    const pages = Math.ceil(cards.length / perPage);
-                    if (pages < 2) return;
+                    let pages = Math.ceil(cards.length / perPage);
 
                     function button(label, page, current) {
                         const b = document.createElement('button');
@@ -305,7 +305,7 @@
                             ? 'bg-blue-700 text-white'
                             : 'bg-white text-blue-700 border border-blue-200 hover:bg-blue-100 disabled:opacity-50');
                         if (current) b.setAttribute('aria-current', 'page');
-                        b.onclick = () => { show(page); document.getElementById('posts').scrollIntoView(); };
+                        b.onclick = () => { show(page); list.scrollIntoView(); };
                         return b;
                     }
 
@@ -315,6 +315,28 @@
                         pagination.replaceChildren(button('Previous', page - 1), ...numbers, button('Next', page + 1));
                     }
                     show(1);
+
+                    // Adds the articles published from GrowTell, newest first. If this fails, the posts above still show.
+                    fetch('/blog-posts.json').then(r => r.ok ? r.json() : []).then(posts => {
+                        if (!posts.length) return;
+                        list.prepend(...posts.map(post => {
+                            const card = cards[0].cloneNode(true);
+                            const url = '/blog/' + post.slug;
+                            const date = new Date(post.createdAt);
+                            card.classList.remove('hidden');
+                            card.querySelectorAll('a').forEach(a => a.href = url);
+                            card.querySelector('img').src = '../images/og-image.jpg';
+                            card.querySelector('time').dateTime = post.createdAt;
+                            card.querySelector('time').textContent = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+                            card.querySelector('h2 a').textContent = post.title;
+                            card.querySelector('p').textContent = post.description;
+                            card.querySelector('a[aria-label]').setAttribute('aria-label', 'Read: ' + post.title);
+                            return card;
+                        }));
+                        cards = [...list.children];
+                        pages = Math.ceil(cards.length / perPage);
+                        show(1);
+                    }).catch(() => {});
                 })();
             </script>
         </div>

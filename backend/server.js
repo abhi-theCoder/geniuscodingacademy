@@ -1,4 +1,5 @@
 require("dotenv").config({ path: require('path').join(__dirname, ".env") });
+const crypto = require("crypto");
 const express = require("express");
 const path = require("path");
 const bcrypt = require("bcryptjs");
@@ -20,7 +21,10 @@ const Certificate = require("./models/Certificate");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || "genius_coding_academy_secret_key";
+// Never put a default secret in the code: anyone who reads it could log in as admin.
+// Without JWT_SECRET in .env, a random one is used and everyone is logged out at each restart.
+const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString("hex");
+if (!process.env.JWT_SECRET) console.warn("WARNING: JWT_SECRET is not set in .env");
 
 // Connect to MongoDB
 connectDB();
@@ -32,6 +36,9 @@ app.use(cors({
   methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
+// GrowTell blog articles. Keep this above express.json(), because it needs the raw request body.
+app.use(require("./routes/growtell"));
 
 // Body Parsers
 app.use(express.json());
