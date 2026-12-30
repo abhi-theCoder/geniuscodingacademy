@@ -222,3 +222,28 @@ window.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// Flip through the years in "For College Students in Any Year"
+const yearWord = document.getElementById('year-word');
+if (yearWord && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const years = ['Any', '1st', '2nd', '3rd', '4th'];
+    let yearIndex = 0;
+
+    setInterval(async () => {
+        if (document.hidden) return;
+
+        await yearWord.animate([
+            { transform: 'none', opacity: 1, filter: 'blur(0)' },
+            { transform: 'translateY(-70%) rotateX(80deg)', opacity: 0, filter: 'blur(4px)' }
+        ], { duration: 280, easing: 'ease-in' }).finished;
+
+        yearIndex = (yearIndex + 1) % years.length;
+        yearWord.textContent = years[yearIndex];
+
+        yearWord.animate([
+            { transform: 'translateY(80%) rotateX(-80deg) scale(0.8)', opacity: 0, filter: 'blur(4px)' },
+            { transform: 'translateY(-12%) scale(1.15)', opacity: 1, filter: 'blur(0)', offset: 0.65 },
+            { transform: 'none', opacity: 1, filter: 'blur(0)' }
+        ], { duration: 520, easing: 'ease-out' });
+    }, 2000);
+}

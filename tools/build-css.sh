@@ -5,4 +5,4 @@ set -e
 cd "$(dirname "$0")/../frontend"
 printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' |
   npx --yes tailwindcss@3.4.17 -i - -o tailwind.css --minify \
-    --content './index.html,./script.js,./*-course.html,./*-notes.html,./blog/*.html'
+    --content './index.html,./contact.html,./script.js,./*-course.html,./*-notes.html,./blog/*.html'

@@ -46,3 +46,17 @@ pre{
     overflow-x: auto;
     font-size: 0.9rem;
 }
+
+/* Changing year in "For College Students in Any Year" (animated in script.js) */
+.year-flip{
+    display: inline-block;
+    min-width: 2.3em; /* fits the widest word, so the heading never shifts */
+    text-align: center;
+    perspective: 400px;
+    border-bottom: 3px solid #facc15;
+}
+
+#year-word{
+    display: inline-block;
+    color: #facc15;
+}
