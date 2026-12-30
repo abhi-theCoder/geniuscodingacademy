@@ -8,6 +8,25 @@ const SITE = "https://geniuscodingacademy.netlify.app";
 const WHATSAPP = "https://wa.me/917596933495?text=Hi%2C%20I%20want%20to%20book%20a%20free%20demo%20class%20at%20Genius%20Coding%20Academy.";
 const router = express.Router();
 
+// The original posts, which are files in frontend/blog/. Listed here so the blog sitemap has every article.
+const FILE_POSTS_DATE = "2026-12-31";
+const FILE_POSTS = [
+  "isc-cbse-wbchse-class-12-computer-science",
+  "which-programming-language-to-learn-first",
+  "pointers-in-c-explained",
+  "full-stack-web-development-roadmap",
+  "data-analytics-vs-machine-learning",
+  "best-coding-classes-in-madhyamgram-kolkata",
+  "python-programming-for-beginners",
+  "how-to-become-an-ai-engineer",
+  "isc-class-12-java-programs",
+  "dsa-roadmap-beginner-to-advanced",
+  "best-computer-courses-after-class-12",
+  "java-interview-questions-for-freshers",
+  "ai-vs-machine-learning-vs-deep-learning",
+  "cbse-class-12-sql-queries",
+];
+
 const escapeHtml = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const articleUrl = (article) => `${SITE}/blog/${article.slug}`;
 
@@ -63,9 +82,12 @@ router.get("/blog-posts.json", async (req, res) => {
 router.get("/blog-sitemap.xml", async (req, res) => {
   try {
     const articles = await Article.find().sort({ createdAt: -1 }).select("slug updatedAt").lean();
-    // A sitemap needs at least one address, so the blog page is always listed.
-    const urls = [`  <url><loc>${SITE}/blog/</loc></url>`, ...articles.map((a) =>
-      `  <url><loc>${articleUrl(a)}</loc><lastmod>${a.updatedAt.toISOString()}</lastmod></url>`)];
+    const entry = (url, date) => `  <url><loc>${url}</loc><lastmod>${date}</lastmod></url>`;
+    const urls = [
+      `  <url><loc>${SITE}/blog/</loc></url>`,
+      ...articles.map((a) => entry(articleUrl(a), a.updatedAt.toISOString())),
+      ...FILE_POSTS.map((slug) => entry(`${SITE}/blog/${slug}.html`, FILE_POSTS_DATE)),
+    ];
     res.type("application/xml").send(
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
   } catch (err) { res.status(500).send("Error"); }
