@@ -15,7 +15,7 @@ menuBtn.addEventListener('click', toggleMenu);
 closeBtn.addEventListener('click', toggleMenu);
 
 //Three.js code
-document.addEventListener("DOMContentLoaded", function () {
+function startHeroAnimation() {
     // Scene setup
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -57,7 +57,17 @@ document.addEventListener("DOMContentLoaded", function () {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
     });
-});
+}
+
+// The particles are decorative, so fetch Three.js only after the page has loaded
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.addEventListener("load", () => {
+        const three = document.createElement("script");
+        three.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+        three.onload = startHeroAnimation;
+        document.body.appendChild(three);
+    });
+}
 
 //Scroll carousel
 function autoScrollCarousel(carouselId, intervalTime) {
@@ -69,7 +79,7 @@ function autoScrollCarousel(carouselId, intervalTime) {
     let startX, scrollLeft;
 
     function scrollToNext() {
-        if (isTouching) return; // Prevent auto-scroll while user is swiping
+        if (isTouching || !cards.length) return; // Skip while the user is swiping or there are no courses
 
         if (index >= cards.length) {
             index = 0; // Reset to the first card after reaching the end
@@ -124,9 +134,7 @@ function autoScrollCarousel(carouselId, intervalTime) {
     carousel.addEventListener("touchend", handleTouchEnd);
 }
 
-// Apply to both carousels
-autoScrollCarousel("school-carousel", 1500); // Scroll every 1.5s
-autoScrollCarousel("college-carousel", 1500);
+// index.html starts both carousels once the courses have loaded
 
 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {

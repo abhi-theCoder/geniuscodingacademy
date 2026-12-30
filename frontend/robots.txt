@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://geniuscodingacademy.netlify.app/sitemap.xml

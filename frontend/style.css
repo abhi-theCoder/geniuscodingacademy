@@ -23,10 +23,26 @@ h1, h2, h3 {
 }
 
 #logo-img{
+    width: 50px;
     height: 50px; 
+    object-fit: contain;
     padding: 10px;
 }
 
 .mail{
     font-size: 14px;
+}
+
+/* Reserve the course card height so the page does not jump when courses load */
+.carousel{
+    min-height: 428px;
+}
+
+pre{
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
 }
