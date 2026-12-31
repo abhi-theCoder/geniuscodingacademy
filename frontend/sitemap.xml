@@ -2,23 +2,95 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://geniuscodingacademy.netlify.app/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/python-course.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/c-programming-course.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/full-stack-web-development-course.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/java-course.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/cpp-course.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/data-structures-algorithms-course.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/data-analytics-power-bi-course.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/ai-course.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/machine-learning-course.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/class-11-12-computer-science-course.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/projects.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/free-study-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/python-dictionaries-functions-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/c-arrays-strings-recursion-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/java-oop-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/sql-joins-group-by-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/boolean-algebra-k-map-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/dsa-complexity-searching-sorting-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/javascript-arrays-async-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/machine-learning-basics-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://geniuscodingacademy.netlify.app/rag-chatbot-notes.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/python-lists-string-slicing-notes.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/contact.html</loc>
@@ -26,19 +98,19 @@
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/isc-cbse-wbchse-class-12-computer-science.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/which-programming-language-to-learn-first.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/pointers-in-c-explained.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/full-stack-web-development-roadmap.html</loc>
@@ -46,7 +118,7 @@
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/data-analytics-vs-machine-learning.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/best-coding-classes-in-madhyamgram-kolkata.html</loc>
@@ -58,7 +130,7 @@
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/how-to-become-an-ai-engineer.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/isc-class-12-java-programs.html</loc>
@@ -78,10 +150,10 @@
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/ai-vs-machine-learning-vs-deep-learning.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://geniuscodingacademy.netlify.app/blog/cbse-class-12-sql-queries.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

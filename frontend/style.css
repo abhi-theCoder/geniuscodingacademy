@@ -35,7 +35,7 @@ h1, h2, h3 {
 
 /* Reserve the course card height so the page does not jump when courses load */
 .carousel{
-    min-height: 428px;
+    min-height: 474px;
 }
 
 pre{
@@ -73,3 +73,16 @@ pre{
 .article-body table { display: block; overflow-x: auto; }
 .article-body th, .article-body td { border: 1px solid #d1d5db; padding: 0.5rem 0.75rem; text-align: left; }
 .article-body img, .article-body svg { max-width: 100%; height: auto; }
+
+
+/* Course pages: hide the browser's own arrow, because the syllabus draws one */
+details.group > summary{ list-style: none; }
+details.group > summary::-webkit-details-marker{ display: none; }
+
+/* Tailwind's "flex" would otherwise keep filtered-out cards visible */
+.project-card[hidden]{ display: none; }
+
+/* Study notes: what an example prints, and short code inside a sentence */
+.note-output{ background: #ecfdf5; color: #064e3b; border: 1px solid #a7f3d0; }
+td code, p code, li code{ background: #e2e8f0; border-radius: 0.25rem; padding: 0.1rem 0.3rem; font-size: 0.9em; }
+th, td code{ white-space: nowrap; }
